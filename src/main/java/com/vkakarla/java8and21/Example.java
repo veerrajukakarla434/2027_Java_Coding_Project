@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.IntPredicate;
+import java.util.function.IntUnaryOperator;
 
 public class Example {
 
@@ -41,7 +43,34 @@ public class Example {
 
         prices.forEach((k,v)-> System.out.println(k+ " "+v));
 
+        // 1. Write a lambda to check whether a number is even.
+
+        IntPredicate isEven = n->n % 2==0;
+        boolean result =isEven.test(22);
+        System.out.println(result);
+
+        // 2. Find the square of a number
+
+        IntUnaryOperator sqare = n-> n*n;
+        int result1 = sqare.applyAsInt(9);
+        System.out.println(result1);
+
+      // 3. Sort a list of employees by salary
+
+        List<Employee> employees = new ArrayList<>(List.of(
+                new Employee("Ananya", 145_000),
+                new Employee("Rohan", 85_000),
+                new Employee("Meera", 115_000)
+        ));
+
+
+        employees.sort((e1,e2)-> Double.compare(e1.getSalary(), e2.getSalary()));
+
+
     }
+
+
+
 
 
 
